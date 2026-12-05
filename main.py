@@ -27,6 +27,7 @@ def solve(d):
  c=len(r)>400
  if c: r=name+' '+a+d
  prev=next((x[11:] for x in hist[::-1] if x.startswith('companion: ')), '')
+ # <=394 reserves room to append " again" (6 chars); above that, swap to a shorter same-mood anchor to stay <=400
  if prev and [w.lower() for w in words(r)]==[w.lower() for w in words(prev)]:
   if len(r)<=394: r+=' again'
   elif c: r=name+' '+b+d
