@@ -22,10 +22,15 @@ def solve(d):
    if any(len(w)>=3 and w.lower() in shared for w in ws):
     for w in names(s):
      if w not in need: need.append(w)
- r=name+', '+P.get(mood,P['happy'])
- r+='; i remember '+', '.join(need) if need else '; i am here with you'
+ a={'happy':'glad','sad':'sorry','tired':'rest','anxious':'steady','angry':'vent','excited':'thrilling','lonely':'together','bored':'puzzle'}.get(mood,'glad'); b={'happy':'yay','sad':'hug','tired':'nap','anxious':'calm','angry':'rant','excited':'hype','lonely':'alone','bored':'game'}.get(mood,'yay'); d=' '+' '.join(need) if need else ''
+ r=name+', '+P.get(mood,P['happy']); t='; i remember '+', '.join(need) if need else '; i am here with you'; r+=t
+ c=len(r)>400
+ if c: r=name+' '+a+d
  prev=next((x[11:] for x in hist[::-1] if x.startswith('companion: ')), '')
- if prev and [w.lower() for w in words(r)]==[w.lower() for w in words(prev)]: r+=' again'
+ if prev and [w.lower() for w in words(r)]==[w.lower() for w in words(prev)]:
+  if len(r)<=394: r+=' again'
+  elif c: r=name+' '+b+d
+  else: r=name+', '+P.get(mood,P['happy']).replace(a,b,1)+t
  ns=list(dict.fromkeys(names(msg))); rem=[]; cur=''
  for w in ns:
   t=(cur+' ' if cur else '')+w
